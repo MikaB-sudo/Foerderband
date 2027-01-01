@@ -1,0 +1,89 @@
+interface Spiel{
+    heimteam : string;
+    geastteam: string;
+    toreHeim: number;
+    toreGast: number;
+    schiedsrichter? : string;
+
+}
+
+const spiele: Spiel[] = [
+  {
+    heimteam: "Kicker",
+    geastteam: "Füchse",
+    toreHeim: 3,
+    toreGast: 1,
+  },
+  {
+    heimteam: "Adler",
+    geastteam: "Kicker",
+    toreHeim: 2,
+    toreGast: 2,
+    schiedsrichter: "Lisa",
+  },
+  {
+    heimteam: "Füchse",
+    geastteam: "Adler",
+    toreHeim: 0,
+    toreGast: 4,
+  },
+];
+
+c)
+const erstes = spiele[0];
+erstes.toreHeim = 10;
+console.log(spiele[0].toreHeim);
+
+Er wird einfach 10 ausgeben, weil wir den Wert von ToreHeim geändert haben.
+Dannach geben wir nur toreHeim aus, also ist es naheliegend, dass nichts anderes ausgegeben wird.
+
+d)
+
+interface Spiel{
+    heimteam : string;
+    gastteam: string;
+    toreHeim: number;
+    toreGast: number;
+    schiedsrichter? : string;
+
+}
+const spiele: Spiel[] = [
+  {
+    heimteam: "Kicker",
+    gastteam: "Füchse",
+    toreHeim: 3,
+    toreGast: 1,
+  },
+  {
+    heimteam: "Adler",
+    gastteam: "Kicker",
+    toreHeim: 2,
+    toreGast: 2,
+    schiedsrichter: "Lisa",
+  },
+  {
+    heimteam: "Füchse",
+    gastteam: "Adler",
+    toreHeim: 0,
+    toreGast: 4,
+  },
+];
+
+function sieger(x:Spiel): string{
+
+    if(x.toreGast > x.toreHeim){
+        return x.gastteam;
+    }
+    else if(x.toreHeim > x.toreGast){
+        return x.heimteam;
+    }
+    return "unentschieden"
+}
+function ergebnis(x:Spiel){
+      return `${x.heimteam} - ${x.gastteam} ${x.toreHeim}:${x.toreGast}`;
+}
+
+for (const s of spiele) {
+    console.log(`${ergebnis(s)}, Sieger: ${sieger(s)}`);
+}
+

@@ -1,0 +1,56 @@
+a,b,c,d)
+
+interface Anmeldung {
+    team: string;
+    spieler: number;
+    tag: string;
+    liga: string;
+    verein: string;
+}
+
+function ausText(text: string): Anmeldung {
+    const daten = new URLSearchParams(text);
+    return {
+        team: daten.get("team")?.trim() ?? "",
+        spieler: Number(daten.get("spieler")),
+        tag: daten.get("tag") ?? "",
+        liga: daten.get("liga") ?? "",
+        verein: daten.get("verein") ?? "", //length funktioniert nur bei einem string
+    };
+}
+
+function fehlerIn(a: Anmeldung): string[] {
+    const fehler: string[] = [];
+    if (a.team.length < 3) {
+        fehler.push("Teamname: mindestens 3 Zeichen");
+    }
+    if (!Number.isInteger(a.spieler) || a.spieler < 5 || a.spieler > 8) {
+        fehler.push("Spieler: nur 5 bis 8");
+    }
+    if (a.tag < "2027-01-15" || a.tag > "2027-03-19") {
+        fehler.push("Spieltag: nur vom 15.01. bis 19.03.2027");
+    }
+    if(!["A","B","C"].includes(a.liga)){
+        fehler.push("Liga: nur A, B oder C")
+    }
+    if(!/^[0-9]{6}$/.test(a.verein)){ //Das muss man machen, um Ziffern zu prüfen, die in einem string sind.
+        fehler.push("Vereinsnummer: genau 6 Ziffern")
+    }
+   
+    return fehler;
+}
+
+function test(text: string): void {
+    const anmeldung = ausText(text);
+    const fehler = fehlerIn(anmeldung);
+    if (fehler.length === 0) {
+        console.log("in Ordnung");
+    } else {
+        console.log(fehler.join(" | "));
+    }
+}
+
+test("team=Kicker&spieler=6&tag=2027-01-15&liga=B&verein=123456");
+test("team=Kicker&spieler=6&tag=2027-01-15&liga=D&verein=12345");
+test("team=Kicker&spieler=&tag=2027-01-15&liga=A&verein=123456");
+test("spieler=6");
