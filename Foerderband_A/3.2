@@ -1,0 +1,59 @@
+a)
+
+function summe(tore: number[]): number{
+    let sum: number = 0;
+    for(const tor of tore){
+        sum += tor;
+    }
+
+return sum;
+}
+const tore: number[] = [3, 0, 5, 2, 4];
+console.log(summe(tore))
+
+b)
+
+function grosste(tore: number[]): number{
+    let max: number = 0;
+    for(const tor of tore){
+        if(tor > max){
+            max = tor;
+        }
+    }
+return max;
+}
+function summe(tore: number[]): number{
+    let sum: number = 0;
+    let max: number = 0;
+    for(const tor of tore){
+        if(tor > max){
+            max = tor;
+        }
+        sum += tor;
+    }
+
+return sum;
+
+}
+const tore: number[] = [3, 0, 5, 2, 4];
+console.log(summe(tore))
+console.log(grosste(tore))
+
+c)
+
+
+function alsListe(teams: number[]): string {
+  const punkte = teams.map((t) => `<li>${t}</li>`);
+  return `<ol>${punkte.join("")}</ol>`;
+}
+
+console.log(alsListe([3, 0]));
+
+d)
+
+const tore: number[] = [3, 0, 5, 2, 4,1];
+console.log(summe(tore))
+console.log(grosste(tore))
+console.log(alsListe([3, 0]));
+console.log(`${tore.length} Spiele ${summe(tore)} Tore`)
+

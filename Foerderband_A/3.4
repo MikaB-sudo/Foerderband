@@ -1,0 +1,41 @@
+a)
+
+interface Anmeldung {
+    team: string;
+    spieler: number;
+    trainer?: string;
+}
+
+const alle: Anmeldung[] = [
+    { team: "Kicker", spieler: 6 },
+    { team: "Füchse", spieler: 5, trainer: "Ali" },
+];
+
+type Ausgang = "sieg" | "unentschieden" | "niederlage"
+
+function punkte(ausgang: Ausgang): number{
+      
+      switch(ausgang){
+        case "sieg":
+          return 3;
+        case "unentschieden":
+          return 1;
+        case "niederlage":
+          return 0;
+      }
+}
+
+let ausgang: Ausgang = "sieg";
+console.log(punkte(ausgang));
+
+
+b)
+
+Auswertung:
+
+Es gibt aus: Argument of type '"gewonnen"' is not assignable to parameter of type 'Ausgang'.
+Der Grund dafür ist, dass gewonnen nicht in dem Type steht und somit ein fehler ist.
+TypeScript wird es aber trotzdem ausführen.
+Bei punkte("sieg") gäbe es kein Problem.
+
+Die folgenden Ausgaben sind freiwillig.

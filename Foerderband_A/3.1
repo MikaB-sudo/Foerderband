@@ -1,0 +1,70 @@
+a)
+const PRO_KOPF = 2.5;
+let teams: number = 7;
+let spielerJeTeam: number = 6;
+let spieler = teams * spielerJeTeam;
+let einnahmen = spieler * PRO_KOPF;
+let genug: boolean = einnahmen >= 100;
+
+console.log(`${spieler} Spieler, ${einnahmen} Euro`);
+console.log(`Genug für die Pokale: ${genug}`);
+
+b)
+Errors:
+Type 'string' is not assignable to type 'number'
+
+Logs:
+[LOG]: NaN 
+
+Auswertung:
+Der Code weist hier einen string zu, weil dort "sieben" steht.
+Hier entsteht ein Fehler, da teams zum Datentypen number gehört und kein string ist.
+In TypeScript wird das als Fehler gemeldet, jedoch übersetzt der TypeScript Compiler
+den Code trotzdem.
+
+c)
+const PRO_KOPF = 2.5;
+let teams: number = 7;
+let spielerJeTeam: number = 6;
+let spieler = teams * spielerJeTeam;
+let einnahmen = spieler * PRO_KOPF;
+let genug: boolean = einnahmen >= 100;
+
+let teamsProFeld: number = Math.floor(teams / 3)
+let restTeams: number = teams % 3
+
+console.log(`${spieler} Spieler, ${einnahmen} Euro`);
+console.log(`Genug für die Pokale: ${genug}`);
+console.log(`${teamsProFeld} Teams je Feld, ${restTeams} übrig`)
+
+d)
+
+const PRO_KOPF = 2.5;
+let teams: number = 7;
+let spielerJeTeam: number = 6;
+let spieler = teams * spielerJeTeam;
+let einnahmen = spieler * PRO_KOPF;
+let genug: boolean = einnahmen >= 100;
+
+const ANZAHL_FELDER = 3;
+let teamsProFeld: number = Math.floor(teams / ANZAHL_FELDER);
+let restTeams: number = teams % ANZAHL_FELDER;
+
+console.log(`${spieler} Spieler, ${einnahmen} Euro`);
+console.log(`Genug für die Pokale: ${genug}`);
+console.log(`${teamsProFeld} Teams je Feld, ${restTeams} übrig`);
+
+for (let i = 1; i <= ANZAHL_FELDER; i++) {
+  let teamsAufFeld: number;
+
+  if (i <= restTeams) {
+    teamsAufFeld = teamsProFeld + 1;
+  } else {
+    teamsAufFeld = teamsProFeld;
+  }
+
+  console.log(`Feld ${i}: ${teamsAufFeld} Teams`);
+}
+
+
+
